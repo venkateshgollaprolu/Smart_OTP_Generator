@@ -3,8 +3,8 @@
 
 // ==========================================
 // SMART OTP GENERATOR
-// STAGE 04 + STAGE 05
-// SECURE OTP GENERATION & EXPIRY TIMER
+// STAGE 04 + 05 + 06
+// SECURE GENERATION, EXPIRY & CLIPBOARD
 // ==========================================
 
 
@@ -26,6 +26,8 @@ const OTP_VALIDITY = 30;
 // ==========================================
 
 const generateButton = document.getElementById("generateButton");
+
+const copyButton = document.getElementById("copyButton");
 
 const otpCode = document.getElementById("otpCode");
 
@@ -102,16 +104,12 @@ function updateCountdown() {
         Math.ceil((expiryTime - Date.now()) / 1000)
     );
 
-    // Update timer text
     timer.textContent = remainingTime + "s";
 
-    // Update progress bar
     const progress = (remainingTime / OTP_VALIDITY) * 100;
 
     timerBar.style.width = progress + "%";
 
-
-    // Check whether OTP has expired
     if (remainingTime <= 0) {
 
         expireOTP();
@@ -127,31 +125,25 @@ function updateCountdown() {
 
 function startCountdown() {
 
-    // Stop any previous countdown
     stopCountdown();
 
-    // Set expiry deadline
     expiryTime = Date.now() + OTP_VALIDITY * 1000;
 
-    // Initial timer update
     updateCountdown();
 
-    // Update countdown every second
     countdownInterval = setInterval(updateCountdown, 1000);
 
 }
 
 
 // ==========================================
-// STAGE 05: EXPIRE OTP
+// STAGE 05 + 06: EXPIRE OTP
 // ==========================================
 
 function expireOTP() {
 
-    // Stop countdown
     stopCountdown();
 
-    // Invalidate OTP
     currentOTP = null;
 
     expiryTime = null;
@@ -159,13 +151,16 @@ function expireOTP() {
     // Hide expired OTP
     otpCode.textContent = "------";
 
+    // Disable copy button
+    copyButton.disabled = true;
+
     // Update messages
     otpMessage.textContent = "Your OTP has expired.";
 
     statusMessage.textContent =
         "OTP expired. Generate a new OTP to continue.";
 
-    // Reset timer
+    // Reset timer and progress bar
     timer.textContent = "0s";
 
     timerBar.style.width = "0%";
@@ -181,14 +176,16 @@ generateButton.addEventListener("click", function () {
 
     try {
 
-        // Stop previous countdown
         stopCountdown();
 
-        // Generate a new secure OTP
+        // Generate secure OTP
         currentOTP = generateSecureOTP();
 
         // Display OTP
         otpCode.textContent = currentOTP;
+
+        // Enable copy button
+        copyButton.disabled = false;
 
         // Update messages
         otpMessage.textContent =
@@ -197,26 +194,25 @@ generateButton.addEventListener("click", function () {
         statusMessage.textContent =
             "OTP generated successfully. Validity: 30 seconds.";
 
-        // Start 30-second countdown
+        // Start countdown
         startCountdown();
 
     } catch (error) {
 
-        // Stop countdown if generation fails
         stopCountdown();
 
         currentOTP = null;
 
         expiryTime = null;
 
-        // Clear OTP display
         otpCode.textContent = "------";
+
+        copyButton.disabled = true;
 
         otpMessage.textContent = "Unable to generate OTP.";
 
         statusMessage.textContent = error.message;
 
-        // Reset timer display
         timer.textContent = "30s";
 
         timerBar.style.width = "0%";
@@ -224,3 +220,69 @@ generateButton.addEventListener("click", function () {
     }
 
 });
+
+
+// ==========================================
+// STAGE 06: COPY OTP FUNCTION
+// ==========================================
+
+async function copyOTP() {
+
+    // Check whether a valid OTP exists
+    if (!currentOTP || expiryTime === null) {
+
+        statusMessage.textContent =
+            "Generate a valid OTP before copying.";
+
+        return;
+
+    }
+
+    // Check whether OTP has already expired
+    if (Date.now() >= expiryTime) {
+
+        expireOTP();
+
+        return;
+
+    }
+
+    // Keep a copy of the current OTP
+    const otpToCopy = currentOTP;
+
+    try {
+
+        // Copy OTP using Clipboard API
+        await navigator.clipboard.writeText(otpToCopy);
+
+        // Confirm the same OTP is still active
+        if (currentOTP !== otpToCopy || Date.now() >= expiryTime) {
+
+            if (Date.now() >= expiryTime) {
+                expireOTP();
+            }
+
+            return;
+
+        }
+
+        // Success notification
+        statusMessage.textContent =
+            "OTP copied successfully!";
+
+    } catch (error) {
+
+        // Clipboard error handling
+        statusMessage.textContent =
+            "Unable to copy OTP. Check browser clipboard permissions.";
+
+    }
+
+}
+
+
+// ==========================================
+// STAGE 06: COPY BUTTON EVENT
+// ==========================================
+
+copyButton.addEventListener("click", copyOTP);
