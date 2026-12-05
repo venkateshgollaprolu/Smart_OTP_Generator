@@ -28,6 +28,29 @@ Generate cryptographically secure random OTPs, copy them instantly and monitor t
 | Local Storage | Save theme preference |
 | GitHub Pages | Website hosting |
 
+## 📸 Project Screenshots
+
+### Desktop Interface
+
+**Dark Mode**
+
+![Desktop Dark Mode](desktop-dark.png)
+
+**Light Mode**
+
+![Desktop Light Mode](desktop-light.png)
+
+### Mobile Interface
+
+**Dark Mode**
+
+![Mobile Dark Mode](mobile-dark.jpeg)
+
+**Light Mode**
+
+![Mobile Light Mode](mobile-light.jpeg)
+
+
 ## 📁 Project Structure
 
 ```text
