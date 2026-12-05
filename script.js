@@ -3,8 +3,8 @@
 
 // ==========================================
 // SMART OTP GENERATOR
-// STAGE 04 + 05 + 06
-// SECURE GENERATION, EXPIRY & CLIPBOARD
+// STAGE 04 + 05 + 06 + 07
+// SECURE OTP, EXPIRY, CLIPBOARD & THEME
 // ==========================================
 
 
@@ -19,6 +19,8 @@ let countdownInterval = null;
 let expiryTime = null;
 
 const OTP_VALIDITY = 30;
+
+const THEME_STORAGE_KEY = "smartOTPTheme";
 
 
 // ==========================================
@@ -38,6 +40,8 @@ const statusMessage = document.getElementById("statusMessage");
 const timer = document.getElementById("timer");
 
 const timerBar = document.getElementById("timerBar");
+
+const themeToggle = document.getElementById("themeToggle");
 
 
 // ==========================================
@@ -148,19 +152,15 @@ function expireOTP() {
 
     expiryTime = null;
 
-    // Hide expired OTP
     otpCode.textContent = "------";
 
-    // Disable copy button
     copyButton.disabled = true;
 
-    // Update messages
     otpMessage.textContent = "Your OTP has expired.";
 
     statusMessage.textContent =
         "OTP expired. Generate a new OTP to continue.";
 
-    // Reset timer and progress bar
     timer.textContent = "0s";
 
     timerBar.style.width = "0%";
@@ -178,23 +178,18 @@ generateButton.addEventListener("click", function () {
 
         stopCountdown();
 
-        // Generate secure OTP
         currentOTP = generateSecureOTP();
 
-        // Display OTP
         otpCode.textContent = currentOTP;
 
-        // Enable copy button
         copyButton.disabled = false;
 
-        // Update messages
         otpMessage.textContent =
             "Your secure OTP has been generated.";
 
         statusMessage.textContent =
             "OTP generated successfully. Validity: 30 seconds.";
 
-        // Start countdown
         startCountdown();
 
     } catch (error) {
@@ -228,7 +223,6 @@ generateButton.addEventListener("click", function () {
 
 async function copyOTP() {
 
-    // Check whether a valid OTP exists
     if (!currentOTP || expiryTime === null) {
 
         statusMessage.textContent =
@@ -238,7 +232,6 @@ async function copyOTP() {
 
     }
 
-    // Check whether OTP has already expired
     if (Date.now() >= expiryTime) {
 
         expireOTP();
@@ -247,15 +240,12 @@ async function copyOTP() {
 
     }
 
-    // Keep a copy of the current OTP
     const otpToCopy = currentOTP;
 
     try {
 
-        // Copy OTP using Clipboard API
         await navigator.clipboard.writeText(otpToCopy);
 
-        // Confirm the same OTP is still active
         if (currentOTP !== otpToCopy || Date.now() >= expiryTime) {
 
             if (Date.now() >= expiryTime) {
@@ -266,13 +256,11 @@ async function copyOTP() {
 
         }
 
-        // Success notification
         statusMessage.textContent =
             "OTP copied successfully!";
 
     } catch (error) {
 
-        // Clipboard error handling
         statusMessage.textContent =
             "Unable to copy OTP. Check browser clipboard permissions.";
 
@@ -286,3 +274,119 @@ async function copyOTP() {
 // ==========================================
 
 copyButton.addEventListener("click", copyOTP);
+
+
+// ==========================================
+// STAGE 07: APPLY THEME
+// ==========================================
+
+function applyTheme(theme) {
+
+    const selectedTheme = theme === "light" ? "light" : "dark";
+
+    // Apply selected theme to the body
+    document.body.setAttribute("data-theme", selectedTheme);
+
+    // Update theme button icon and accessibility label
+    if (selectedTheme === "dark") {
+
+        themeToggle.textContent = "☀";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to light theme"
+        );
+
+        themeToggle.setAttribute(
+            "title",
+            "Switch to light theme"
+        );
+
+    } else {
+
+        themeToggle.textContent = "☾";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to dark theme"
+        );
+
+        themeToggle.setAttribute(
+            "title",
+            "Switch to dark theme"
+        );
+
+    }
+
+}
+
+
+// ==========================================
+// STAGE 07: LOAD SAVED THEME
+// ==========================================
+
+function loadTheme() {
+
+    let savedTheme = "dark";
+
+    try {
+
+        const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+
+        if (storedTheme === "light" || storedTheme === "dark") {
+
+            savedTheme = storedTheme;
+
+        }
+
+    } catch (error) {
+
+        // Continue with dark theme if storage is unavailable
+
+    }
+
+    applyTheme(savedTheme);
+
+}
+
+
+// ==========================================
+// STAGE 07: TOGGLE THEME
+// ==========================================
+
+function toggleTheme() {
+
+    const currentTheme = document.body.getAttribute("data-theme");
+
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    // Apply the new theme
+    applyTheme(newTheme);
+
+    // Save only the theme preference
+    try {
+
+        localStorage.setItem(THEME_STORAGE_KEY, newTheme);
+
+    } catch (error) {
+
+        statusMessage.textContent =
+            "Theme changed, but your preference could not be saved.";
+
+    }
+
+}
+
+
+// ==========================================
+// STAGE 07: THEME BUTTON EVENT
+// ==========================================
+
+themeToggle.addEventListener("click", toggleTheme);
+
+
+// ==========================================
+// INITIALIZE THE APPLICATION
+// ==========================================
+
+loadTheme();
