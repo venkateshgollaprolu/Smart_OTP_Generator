@@ -1,0 +1,483 @@
+
+/* =====================================
+   SMART OTP GENERATOR
+   PREMIUM GLASSMORPHISM DESIGN
+===================================== */
+
+/* 1. GLOBAL RESET */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* 2. DESIGN VARIABLES */
+
+:root {
+    --bg-color: #0B1020;
+    --glass-bg: rgba(30, 43, 62, 0.75);
+    --panel-bg: rgba(47, 63, 84, 0.55);
+
+    --cyan: #00D5D8;
+    --cyan-hover: #00BFC4;
+
+    --text-primary: #F8FAFC;
+    --text-secondary: #A7B4C6;
+
+    --border-color: rgba(190, 215, 240, 0.14);
+
+    --shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+
+/* 3. BODY */
+
+body {
+    min-height: 100vh;
+    padding: 28px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Inter', sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(0, 213, 216, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(91, 112, 190, 0.13),
+            transparent 35%
+        ),
+        var(--bg-color);
+
+    color: var(--text-primary);
+}
+
+
+/* 4. MAIN CONTAINER */
+
+.main-container {
+    width: 100%;
+    max-width: 620px;
+}
+
+
+/* 5. HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.logo h1 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.logo p {
+    margin-top: 6px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* 6. THEME BUTTON */
+
+.theme-toggle {
+    padding: 12px 17px;
+
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+
+/* 7. OTP CARD */
+
+.otp-card {
+    padding: 30px;
+
+    background: var(--glass-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+
+    box-shadow: var(--shadow);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+
+/* 8. CARD HEADING */
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.card-heading h2 {
+    color: var(--text-secondary);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.security-icon {
+    font-size: 23px;
+}
+
+
+/* 9. OTP DISPLAY */
+
+.otp-display {
+    padding: 30px 15px;
+    margin-bottom: 22px;
+
+    text-align: center;
+
+    background: #101827;
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+}
+
+.otp-code {
+    color: var(--cyan);
+
+    font-size: clamp(38px, 8vw, 54px);
+    font-weight: 800;
+    letter-spacing: 10px;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.otp-message {
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* 10. OTP INFORMATION */
+
+.otp-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.info-box {
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    background: var(--panel-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+}
+
+.info-label {
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.info-box strong {
+    color: var(--text-primary);
+    font-size: 22px;
+}
+
+
+/* 11. TIMER PROGRESS */
+
+.timer-container {
+    height: 7px;
+    margin-bottom: 25px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    border-radius: 20px;
+}
+
+.timer-bar {
+    width: 0%;
+    height: 100%;
+
+    background: var(--cyan);
+
+    border-radius: 20px;
+    transition: width 0.3s linear;
+}
+
+
+/* 12. ACTION BUTTONS */
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.generate-button,
+.copy-button {
+    width: 100%;
+    min-height: 55px;
+
+    border: none;
+    border-radius: 13px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.generate-button {
+    background: var(--cyan);
+    color: #06242B;
+
+    box-shadow: 0 6px 20px rgba(0, 213, 216, 0.20);
+}
+
+.generate-button:hover {
+    background: var(--cyan-hover);
+    transform: translateY(-2px);
+}
+
+.copy-button {
+    background: var(--panel-bg);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+}
+
+.copy-button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.copy-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.generate-button:active,
+.copy-button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+
+/* 13. STATUS MESSAGE */
+
+.status-message {
+    min-height: 20px;
+    margin-top: 18px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* 14. FOOTER */
+
+.footer {
+    margin-top: 25px;
+
+    text-align: center;
+    line-height: 1.9;
+}
+
+.footer p {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+
+/* 15. ACCESSIBILITY */
+
+button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+
+/* 16. LIGHT THEME */
+
+body[data-theme="light"] {
+    --bg-color: #E8EEF6;
+    --glass-bg: rgba(255, 255, 255, 0.82);
+    --panel-bg: rgba(230, 237, 246, 0.85);
+
+    --text-primary: #172337;
+    --text-secondary: #617187;
+
+    --border-color: rgba(65, 85, 110, 0.15);
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(0, 180, 190, 0.12),
+            transparent 35%
+        ),
+        var(--bg-color);
+}
+
+body[data-theme="light"] .otp-display {
+    background: #F5F8FC;
+    border-color: #DCE4EF;
+}
+
+body[data-theme="light"] .otp-code {
+    color: #008F9B;
+}
+
+body[data-theme="light"] .theme-toggle {
+    color: #172337;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+
+/* 17. TABLET RESPONSIVENESS */
+
+@media (max-width: 760px) {
+
+    body {
+        padding: 22px 15px;
+        align-items: flex-start;
+    }
+
+    .main-container {
+        max-width: 550px;
+    }
+
+    .otp-card {
+        padding: 24px;
+    }
+
+}
+
+
+/* 18. MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 18px 10px;
+    }
+
+    .logo h1 {
+        font-size: 18px;
+    }
+
+    .logo p {
+        font-size: 11px;
+    }
+
+    .header {
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    .otp-card {
+        padding: 17px;
+        border-radius: 19px;
+    }
+
+    .otp-display {
+        padding: 25px 10px;
+    }
+
+    .otp-code {
+        font-size: 38px;
+        letter-spacing: 7px;
+    }
+
+    .info-box {
+        padding: 14px;
+    }
+
+    .info-box strong {
+        font-size: 19px;
+    }
+
+    .generate-button,
+    .copy-button {
+        min-height: 51px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* 19. EXTRA SMALL DEVICES */
+
+@media (max-width: 360px) {
+
+    .logo h1 {
+        font-size: 16px;
+    }
+
+    .otp-card {
+        padding: 13px;
+    }
+
+    .otp-code {
+        font-size: 32px;
+        letter-spacing: 5px;
+    }
+
+    .otp-information {
+        gap: 9px;
+    }
+
+}
