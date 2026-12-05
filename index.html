@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Generate secure six-digit OTP codes with a countdown timer and clipboard support.">
+
+    <meta name="theme-color" content="#0B1020">
+
+    <title>Smart OTP Generator | Secure OTP Tool</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="logo">
+                <h1>SMART OTP GENERATOR</h1>
+                <p>Secure one-time password generator</p>
+            </div>
+
+            <button
+                class="theme-toggle"
+                id="themeToggle"
+                aria-label="Toggle colour theme"
+                type="button">
+                ☀ / ☾
+            </button>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="otp-container">
+
+            <section class="otp-card">
+
+                <div class="card-heading">
+                    <h2>YOUR OTP CODE</h2>
+                    <span class="security-icon">🔐</span>
+                </div>
+
+
+                <!-- OTP DISPLAY -->
+                <div class="otp-display" aria-live="polite">
+
+                    <div class="otp-code" id="otpCode">
+                        ------ 
+                    </div>
+
+                    <p class="otp-message" id="otpMessage">
+                        Generate a secure OTP to get started.
+                    </p>
+
+                </div>
+
+
+                <!-- OTP INFORMATION -->
+                <div class="otp-information">
+
+                    <div class="info-box">
+
+                        <span class="info-label">OTP VALIDITY</span>
+
+                        <strong id="timer">30s</strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <span class="info-label">OTP LENGTH</span>
+
+                        <strong>6 Digits</strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS BAR -->
+                <div class="timer-container">
+
+                    <div class="timer-bar" id="timerBar"></div>
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+                <div class="action-buttons">
+
+                    <button
+                        class="generate-button"
+                        id="generateButton"
+                        type="button">
+
+                        GENERATE OTP
+
+                    </button>
+
+
+                    <button
+                        class="copy-button"
+                        id="copyButton"
+                        type="button"
+                        disabled>
+
+                        COPY OTP
+
+                    </button>
+
+                </div>
+
+
+                <!-- STATUS MESSAGE -->
+                <p
+                    class="status-message"
+                    id="statusMessage"
+                    role="status"
+                    aria-live="polite">
+
+                    Your OTP will appear here.
+
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                Secure OTP generation powered by the Web Crypto API.
+            </p>
+
+            <p>
+                Educational project | Smart OTP Generator
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
