@@ -1,30 +1,25 @@
 
 /* ==========================================
    SMART OTP GENERATOR
-   PREMIUM RESPONSIVE DESIGN
-   STAGE 03 + STAGE 07
+   RESPONSIVE DESIGN SYSTEM
+   STAGE 03 + 07 + 08
 ========================================== */
 
 
 /* ==========================================
-   1. ROOT VARIABLES - DARK THEME
+   1. DARK THEME VARIABLES
 ========================================== */
 
 :root {
     --bg-color: #0B1020;
-
     --glass-bg: rgba(255, 255, 255, 0.055);
-
     --panel-bg: rgba(255, 255, 255, 0.07);
-
     --display-bg: #080D19;
 
     --cyan: #00D5D8;
-
     --cyan-hover: #00BFC5;
 
     --text-primary: #F4F7FB;
-
     --text-secondary: #A3ADBF;
 
     --border-color: rgba(255, 255, 255, 0.12);
@@ -40,21 +35,15 @@
 ========================================== */
 
 body[data-theme="light"] {
-
     --bg-color: #EDF3FA;
-
-    --glass-bg: rgba(255, 255, 255, 0.78);
-
-    --panel-bg: rgba(255, 255, 255, 0.85);
-
+    --glass-bg: rgba(255, 255, 255, 0.82);
+    --panel-bg: rgba(255, 255, 255, 0.9);
     --display-bg: #E4EDF7;
 
     --cyan: #008F9B;
-
     --cyan-hover: #007984;
 
     --text-primary: #172337;
-
     --text-secondary: #65748A;
 
     --border-color: rgba(25, 45, 75, 0.12);
@@ -75,15 +64,16 @@ body[data-theme="light"] {
     box-sizing: border-box;
 }
 
-
 html {
+    min-width: 320px;
     scroll-behavior: smooth;
 }
 
-
 body {
-
     min-height: 100vh;
+    min-height: 100svh;
+
+    width: 100%;
 
     font-family: 'Inter', sans-serif;
 
@@ -103,21 +93,25 @@ body {
     color: var(--text-primary);
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
-    padding: 30px 20px;
+    padding: 32px 20px;
+
+    overflow-x: hidden;
 
     transition:
         background-color 0.3s ease,
         color 0.3s ease;
 }
 
-
 button {
     font-family: inherit;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 4px;
 }
 
 
@@ -126,13 +120,9 @@ button {
 ========================================== */
 
 .main-container {
-
     width: 100%;
-
     max-width: 620px;
-
     margin: auto;
-
 }
 
 
@@ -141,52 +131,46 @@ button {
 ========================================== */
 
 .header {
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
 
     gap: 20px;
 
     margin-bottom: 35px;
-
 }
 
+.logo {
+    min-width: 0;
+}
 
 .logo h1 {
-
     font-size: 23px;
-
     font-weight: 800;
-
     letter-spacing: 1.5px;
+    line-height: 1.3;
 
     color: var(--text-primary);
-
 }
 
-
 .logo p {
-
     margin-top: 7px;
 
     font-size: 13px;
+    line-height: 1.5;
 
     color: var(--text-secondary);
-
 }
 
 
 /* ==========================================
-   6. THEME TOGGLE BUTTON
+   6. THEME TOGGLE
 ========================================== */
 
 .theme-toggle {
+    flex-shrink: 0;
 
     width: 46px;
-
     height: 46px;
 
     border-radius: 14px;
@@ -202,47 +186,39 @@ button {
     cursor: pointer;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
     transition: all 0.3s ease;
-
 }
 
-
 .theme-toggle:hover {
-
     transform: translateY(-3px);
 
     border-color: var(--cyan);
 
     color: var(--cyan);
-
 }
 
-
 .theme-toggle:active {
-
     transform: scale(0.95);
-
 }
 
 
 /* ==========================================
-   7. OTP MAIN CARD
+   7. OTP CONTAINER
 ========================================== */
 
 .otp-container {
-
     width: 100%;
-
 }
 
 
-.otp-card {
+/* ==========================================
+   8. OTP CARD
+========================================== */
 
+.otp-card {
     width: 100%;
 
     padding: 38px;
@@ -254,7 +230,6 @@ button {
     border-radius: 25px;
 
     backdrop-filter: blur(20px);
-
     -webkit-backdrop-filter: blur(20px);
 
     box-shadow: var(--shadow);
@@ -263,52 +238,43 @@ button {
         background-color 0.3s ease,
         border-color 0.3s ease,
         box-shadow 0.3s ease;
-
 }
 
 
 /* ==========================================
-   8. CARD HEADING
+   9. CARD HEADING
 ========================================== */
 
 .card-heading {
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
 
-    margin-bottom: 28px;
+    gap: 12px;
 
+    margin-bottom: 28px;
 }
 
-
 .card-heading h2 {
-
     font-size: 15px;
-
     font-weight: 700;
-
     letter-spacing: 1.5px;
 
     color: var(--text-secondary);
-
 }
 
-
 .security-icon {
-
+    flex-shrink: 0;
     font-size: 25px;
-
 }
 
 
 /* ==========================================
-   9. OTP DISPLAY
+   10. OTP DISPLAY
 ========================================== */
 
 .otp-display {
+    width: 100%;
 
     padding: 32px 15px;
 
@@ -323,58 +289,50 @@ button {
     transition:
         background-color 0.3s ease,
         border-color 0.3s ease;
-
 }
 
-
 .otp-code {
-
-    font-size: clamp(35px, 8vw, 48px);
+    font-size: clamp(30px, 8vw, 48px);
 
     font-weight: 800;
 
-    letter-spacing: 10px;
+    letter-spacing: clamp(4px, 2vw, 10px);
 
     color: var(--cyan);
 
     font-variant-numeric: tabular-nums;
 
-    overflow-wrap: anywhere;
-
+    white-space: nowrap;
 }
 
-
 .otp-message {
-
     margin-top: 15px;
 
     font-size: 13px;
+    line-height: 1.6;
 
     color: var(--text-secondary);
 
-    line-height: 1.5;
-
+    overflow-wrap: anywhere;
 }
 
 
 /* ==========================================
-   10. OTP INFORMATION
+   11. OTP INFORMATION
 ========================================== */
 
 .otp-information {
-
     display: grid;
 
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 15px;
 
     margin-top: 25px;
-
 }
 
-
 .info-box {
+    min-width: 0;
 
     padding: 18px;
 
@@ -385,48 +343,35 @@ button {
     border-radius: 15px;
 
     display: flex;
-
     flex-direction: column;
 
     gap: 9px;
 
     transition: background-color 0.3s ease;
-
 }
 
-
 .info-label {
-
     font-size: 11px;
-
     font-weight: 700;
-
     letter-spacing: 1px;
 
     color: var(--text-secondary);
-
 }
 
-
 .info-box strong {
-
     font-size: 17px;
-
     font-weight: 700;
 
     color: var(--text-primary);
-
 }
 
 
 /* ==========================================
-   11. COUNTDOWN PROGRESS BAR
+   12. COUNTDOWN PROGRESS BAR
 ========================================== */
 
 .timer-container {
-
     width: 100%;
-
     height: 7px;
 
     margin-top: 25px;
@@ -436,14 +381,10 @@ button {
     border-radius: 20px;
 
     overflow: hidden;
-
 }
 
-
 .timer-bar {
-
     width: 0%;
-
     height: 100%;
 
     background: var(--cyan);
@@ -451,29 +392,27 @@ button {
     border-radius: 20px;
 
     transition: width 0.4s linear;
-
 }
 
 
 /* ==========================================
-   12. ACTION BUTTONS
+   13. ACTION BUTTONS
 ========================================== */
 
 .action-buttons {
-
     display: grid;
 
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 14px;
 
     margin-top: 28px;
-
 }
-
 
 .generate-button,
 .copy-button {
+    width: 100%;
+    min-width: 0;
 
     min-height: 52px;
 
@@ -482,76 +421,61 @@ button {
     border-radius: 13px;
 
     font-size: 12px;
-
     font-weight: 800;
-
     letter-spacing: 1px;
 
     cursor: pointer;
 
     transition: all 0.25s ease;
-
 }
 
 
 /* GENERATE BUTTON */
 
 .generate-button {
-
     border: none;
 
     background: var(--cyan);
 
     color: var(--button-text);
-
 }
 
-
 .generate-button:hover {
-
     background: var(--cyan-hover);
 
     transform: translateY(-2px);
 
     box-shadow: 0 8px 22px rgba(0, 213, 216, 0.18);
-
 }
 
 
 /* COPY BUTTON */
 
 .copy-button {
-
     border: 1px solid var(--cyan);
 
     background: transparent;
 
     color: var(--cyan);
-
 }
 
-
 .copy-button:hover:not(:disabled) {
-
     background: var(--cyan);
 
     color: var(--button-text);
 
     transform: translateY(-2px);
-
 }
 
 
-/* DISABLED COPY BUTTON */
+/* DISABLED BUTTON */
 
 .copy-button:disabled {
-
     opacity: 0.4;
 
     cursor: not-allowed;
 
     transform: none;
-
 }
 
 
@@ -559,196 +483,169 @@ button {
 
 .generate-button:active,
 .copy-button:active:not(:disabled) {
-
     transform: scale(0.97);
-
 }
 
 
 /* ==========================================
-   13. STATUS MESSAGE
+   14. STATUS MESSAGE
 ========================================== */
 
 .status-message {
-
     min-height: 22px;
 
     margin-top: 22px;
 
     font-size: 12px;
-
     line-height: 1.6;
 
     text-align: center;
 
     color: var(--text-secondary);
 
+    overflow-wrap: anywhere;
 }
 
 
 /* ==========================================
-   14. FOOTER
+   15. FOOTER
 ========================================== */
 
 .footer {
-
     margin-top: 30px;
 
     text-align: center;
-
 }
 
-
 .footer p {
-
     margin-top: 8px;
 
     font-size: 11px;
-
     line-height: 1.6;
 
     color: var(--text-secondary);
-
 }
 
 
 /* ==========================================
-   15. ACCESSIBILITY
+   16. TABLET RESPONSIVENESS
 ========================================== */
 
-button:focus-visible {
-
-    outline: 3px solid var(--cyan);
-
-    outline-offset: 4px;
-
-}
-
-
-/* ==========================================
-   16. RESPONSIVE DESIGN - TABLET
-========================================== */
-
-@media (max-width: 760px) {
+@media (max-width: 768px) {
 
     body {
+        padding: 28px 20px;
+    }
 
-        padding: 25px 18px;
-
+    .main-container {
+        max-width: 560px;
     }
 
     .otp-card {
-
-        padding: 30px;
-
+        padding: 32px;
     }
 
 }
 
 
 /* ==========================================
-   17. RESPONSIVE DESIGN - MOBILE
+   17. MOBILE RESPONSIVENESS
 ========================================== */
 
 @media (max-width: 480px) {
 
     body {
-
-        padding: 20px 14px;
-
+        padding: 24px 15px;
     }
 
     .header {
-
+        gap: 12px;
         margin-bottom: 25px;
-
     }
 
     .logo h1 {
-
         font-size: 18px;
-
         letter-spacing: 1px;
-
     }
 
     .logo p {
-
         font-size: 11px;
-
     }
 
     .theme-toggle {
-
-        width: 42px;
-
-        height: 42px;
-
+        width: 44px;
+        height: 44px;
         font-size: 19px;
-
     }
 
     .otp-card {
-
-        padding: 23px 18px;
-
+        padding: 24px 18px;
         border-radius: 20px;
+    }
 
+    .card-heading {
+        margin-bottom: 22px;
     }
 
     .card-heading h2 {
-
         font-size: 13px;
-
     }
 
     .otp-display {
-
         padding: 27px 10px;
-
     }
 
     .otp-code {
+        font-size: clamp(28px, 9vw, 35px);
+        letter-spacing: 5px;
+    }
 
-        font-size: 35px;
-
-        letter-spacing: 7px;
-
+    .otp-message {
+        font-size: 12px;
     }
 
     .otp-information {
-
         gap: 10px;
-
+        margin-top: 20px;
     }
 
     .info-box {
-
         padding: 14px 11px;
-
     }
 
     .info-label {
-
         font-size: 10px;
-
     }
 
     .info-box strong {
-
         font-size: 15px;
+    }
 
+    .timer-container {
+        margin-top: 22px;
+    }
+
+    .action-buttons {
+        gap: 10px;
+        margin-top: 23px;
     }
 
     .generate-button,
     .copy-button {
-
-        min-height: 49px;
+        min-height: 48px;
+        padding: 12px 7px;
 
         font-size: 10px;
+        letter-spacing: 0.4px;
+    }
 
-        letter-spacing: 0.5px;
+    .status-message {
+        margin-top: 18px;
+        font-size: 11px;
+    }
 
+    .footer {
+        margin-top: 24px;
     }
 
 }
@@ -760,43 +657,61 @@ button:focus-visible {
 
 @media (max-width: 360px) {
 
+    body {
+        padding: 20px 12px;
+    }
+
     .logo h1 {
-
         font-size: 15px;
-
+        letter-spacing: 0.7px;
     }
 
     .logo p {
-
         font-size: 10px;
+    }
 
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
     }
 
     .otp-card {
-
         padding: 20px 14px;
-
     }
 
     .otp-code {
-
-        font-size: 30px;
-
-        letter-spacing: 5px;
-
+        font-size: 28px;
+        letter-spacing: 4px;
     }
 
     .action-buttons {
-
         grid-template-columns: 1fr;
+    }
 
+    .generate-button,
+    .copy-button {
+        min-height: 46px;
+        font-size: 11px;
     }
 
 }
 
 
 /* ==========================================
-   19. REDUCED MOTION ACCESSIBILITY
+   19. VERY SMALL SCREEN HEIGHTS
+========================================== */
+
+@media (max-height: 650px) {
+
+    body {
+        align-items: flex-start;
+    }
+
+}
+
+
+/* ==========================================
+   20. REDUCED MOTION ACCESSIBILITY
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
